@@ -1,0 +1,12 @@
+[package]
+name = "fastgrep"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.27"
+rfd = "0.14"
+walkdir = "2"
+memmap2 = "0.9"
+crossbeam-channel = "0.5"
+num_cpus = "1"
