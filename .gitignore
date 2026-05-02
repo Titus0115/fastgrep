@@ -1,0 +1,27 @@
+# Rust 编译输出
+target/
+*.pdb
+*.ilk
+
+# 应用二进制（如果你习惯不把二进制入库）
+*.exe
+*.out
+*.app
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 临时文件
+tmp/
+*.tmp
