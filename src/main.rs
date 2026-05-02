@@ -297,18 +297,18 @@ impl eframe::App for FastGrepApp {
         self.process_messages();
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("Fast Grep - 文本搜索工具");
+            ui.heading("Fast Grep - Text Search Tool");
             ui.separator();
 
             ui.horizontal(|ui| {
-                ui.label("文件夹:");
+                ui.label("Folder:");
                 if let Some(ref folder) = self.folder {
                     ui.label(folder.to_string_lossy());
                 } else {
-                    ui.label("未选择");
+                    ui.label("Not selected");
                 }
 
-                if ui.button("选择文件夹").clicked() {
+                if ui.button("Select Folder").clicked() {
                     if let Some(folder) = FileDialog::new().pick_folder() {
                         self.folder = Some(folder);
                     }
@@ -316,17 +316,17 @@ impl eframe::App for FastGrepApp {
             });
 
             ui.horizontal(|ui| {
-                ui.label("搜索词:");
+                ui.label("Search term:");
                 ui.text_edit_singleline(&mut self.search_term);
-                ui.checkbox(&mut self.case_sensitive, "区分大小写");
+                ui.checkbox(&mut self.case_sensitive, "Case Sensitive");
 
                 let can_search = self.folder.is_some() && !self.search_term.is_empty() && !self.is_searching;
 
-                if ui.add_enabled(can_search, egui::Button::new("搜索")).clicked() {
+                if ui.add_enabled(can_search, egui::Button::new("Search")).clicked() {
                     self.start_search();
                 }
 
-                if ui.add_enabled(self.is_searching, egui::Button::new("停止")).clicked() {
+                if ui.add_enabled(self.is_searching, egui::Button::new("Stop")).clicked() {
                     self.stop_search();
                 }
             });
@@ -337,7 +337,7 @@ impl eframe::App for FastGrepApp {
                 ui.horizontal(|ui| {
                     ui.spinner();
                     ui.label(format!(
-                        "搜索中... 已扫描 {} 个文件, 找到 {} 个匹配文件, {} 个匹配行",
+                        "Searching... Scanned {} files, found {} matching files, {} matching lines",
                         self.files_scanned, self.files_found, self.matches_found
                     ));
                 });
@@ -350,9 +350,9 @@ impl eframe::App for FastGrepApp {
                 ui.add(egui::ProgressBar::new(progress).show_percentage());
             } else if self.show_finished {
                 ui.horizontal(|ui| {
-                    ui.label("✅ 搜索完成!");
+                    ui.label("✅ Search complete!");
                     ui.label(format!(
-                        "扫描 {} 个文件, 找到 {} 个匹配文件, {} 个匹配行, 用时 {:.2} 秒",
+                        "Scanned {} files, found {} matching files, {} matching lines, took {:.2} seconds",
                         self.total_files, self.files_found, self.total_matches,
                         self.elapsed_ms as f64 / 1000.0
                     ));
@@ -365,16 +365,16 @@ impl eframe::App for FastGrepApp {
                 .max_height(ui.available_height() - 100.0)
                 .show(ui, |ui| {
                     if self.results.is_empty() {
-                        ui.label("暂无搜索结果");
+                        ui.label("No search results");
                     } else {
                         egui::Grid::new("results_grid")
                             .num_columns(3)
                             .spacing([10.0, 5.0])
                             .striped(true)
                             .show(ui, |ui| {
-                                ui.label("文件");
-                                ui.label("行号");
-                                ui.label("内容");
+                                ui.label("File");
+                                ui.label("Line");
+                                ui.label("Content");
                                 ui.end_row();
 
                                 for (i, result) in self.results.iter().enumerate() {
@@ -394,8 +394,8 @@ impl eframe::App for FastGrepApp {
 
             ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(format!("共 {} 个匹配结果", self.results.len()));
-                    if ui.button("清空结果").clicked() {
+                    ui.label(format!("Total {} matches", self.results.len()));
+                    if ui.button("Clear Results").clicked() {
                         self.results.clear();
                         self.show_finished = false;
                     }
@@ -427,7 +427,7 @@ impl FastGrepApp {
                     self.show_finished = true;
                 }
                 SearchMessage::Error(err) => {
-                    eprintln!("搜索错误: {}", err);
+                    eprintln!("Search error: {}", err);
                 }
             }
         }
